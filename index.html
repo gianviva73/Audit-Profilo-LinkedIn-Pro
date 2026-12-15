@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Audit Profilo LinkedIn Pro — Digital Creator Lab</title>
+<style>
+  :root{
+    --blue:#2456e6; --blue2:#4d84ff; --blue-soft:#dbe7ff; --ink:#0b0e17; --muted:#4b5568;
+    --glass:rgba(255,255,255,.68); --glass-strong:rgba(255,255,255,.86);
+    --line:rgba(36,86,230,.16); --line-dark:rgba(11,14,23,.10);
+    --radius:24px; --shadow:0 24px 60px rgba(23,52,140,.16), 0 4px 16px rgba(23,52,140,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(820px 520px at 88% -120px, rgba(77,132,255,.55), transparent 62%),
+      radial-gradient(700px 520px at -12% 22%, rgba(36,86,230,.34), transparent 60%),
+      radial-gradient(640px 460px at 108% 62%, rgba(120,170,255,.38), transparent 62%),
+      linear-gradient(180deg,#dfeaff 0%,#f4f8ff 34%,#ffffff 62%,#eaf1ff 100%);
+    background-attachment:fixed;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 48px}
+  .glass{
+    background:var(--glass);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+    border:1px solid rgba(255,255,255,.75);box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:sticky;top:12px;z-index:40;border-radius:999px;
+    display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand .mark{
+    width:42px;height:42px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--blue2),var(--blue) 60%,#123a9e);
+    color:#fff;font-weight:800;font-size:17px;letter-spacing:.3px;
+    box-shadow:0 10px 22px rgba(36,86,230,.40), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .brand .name{font-weight:800;font-size:16.5px;letter-spacing:.2px;color:var(--ink);line-height:1.2}
+  .brand .tag{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+  .nav{display:flex;gap:4px;margin-left:auto}
+  .nav a{
+    color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;
+    padding:10px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav a:hover{background:rgba(36,86,230,.10);color:var(--blue)}
+  @media(max-width:760px){
+    .nav{display:none}
+    .topbar{border-radius:28px;justify-content:space-between;padding:12px 14px}
+    .brand .name{font-size:15px}
+    .langbar button{padding:7px 12px}
+  }
+  .langbar{display:flex;gap:6px;background:rgba(11,14,23,.06);border:1px solid var(--line-dark);border-radius:999px;padding:4px}
+  .langbar button{
+    min-height:38px;padding:7px 15px;border-radius:999px;cursor:pointer;border:none;
+    background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;font-family:inherit;
+  }
+  .langbar button[aria-pressed="true"]{background:#0b0e17;color:#fff;box-shadow:0 6px 16px rgba(11,14,23,.28)}
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1fr;gap:26px;padding:44px 4px 10px;align-items:center}
+  @media(min-width:960px){.hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);padding-top:58px}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;
+    font-size:13px;font-weight:700;color:var(--blue);margin-bottom:18px;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(36,86,230,.18)}
+  h1{font-size:clamp(36px,6.4vw,60px);line-height:1.06;letter-spacing:-1.2px;font-weight:800;margin:0 0 16px;color:var(--ink)}
+  h1 .gold{color:var(--blue)}
+  .subtitle{max-width:620px;color:var(--muted);font-size:clamp(16px,2.4vw,18.5px);margin:0 0 24px}
+  .herobtns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+  .steps{display:flex;flex-wrap:wrap;gap:9px;margin:0;padding:0;list-style:none}
+  .steps li{display:flex;align-items:center;gap:9px;border-radius:999px;padding:8px 16px 8px 9px;font-size:14px;font-weight:600}
+  .steps .n{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
+  /* profile preview */
+  .preview{border-radius:30px;padding:24px;position:relative;overflow:hidden}
+  .preview::before{content:"";position:absolute;inset:0 0 auto 0;height:86px;background:linear-gradient(120deg,var(--blue),var(--blue2));opacity:.92}
+  .preview .inner{position:relative}
+  .preview .avatar{
+    width:78px;height:78px;border-radius:50%;border:4px solid #fff;margin-top:26px;
+    background:linear-gradient(145deg,#0b0e17,#2a3350);color:#fff;display:grid;place-items:center;
+    font-weight:800;font-size:24px;box-shadow:0 14px 30px rgba(11,14,23,.30);
+  }
+  .preview .pname{font-weight:800;font-size:20px;margin:12px 0 2px}
+  .preview .phead{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .preview .prow{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+  .preview .ring{
+    --p:87;width:74px;height:74px;border-radius:50%;flex:0 0 auto;position:relative;display:grid;place-items:center;
+    background:conic-gradient(var(--blue) calc(var(--p)*1%),#d7e3fb 0);
+  }
+  .preview .ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+  .preview .ring b{position:relative;font-size:21px}
+  .preview .plabel{font-weight:800;font-size:15.5px}
+  .preview .psub{color:var(--muted);font-size:13.5px}
+  .preview .pbars{margin-top:16px;display:grid;gap:10px}
+  .preview .pbar{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;font-size:13px;font-weight:600;color:var(--muted)}
+  .preview .track{height:8px;border-radius:999px;background:#d7e3fb;overflow:hidden}
+  .preview .track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+  .preview .exchip{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.9);color:var(--blue);font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:5px 11px}
+  /* ---------- features ---------- */
+  .features{display:grid;grid-template-columns:1fr;gap:16px;margin:34px 0 6px}
+  @media(min-width:820px){.features{grid-template-columns:repeat(3,1fr)}}
+  .feature{border-radius:var(--radius);padding:22px}
+  .feature .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 12px 24px rgba(36,86,230,.35);margin-bottom:14px}
+  .feature h3{margin:0 0 6px;font-size:17.5px;letter-spacing:-.2px}
+  .feature p{margin:0;color:var(--muted);font-size:14.5px}
+  /* ---------- layout / cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:26px;align-items:start;scroll-margin-top:96px}
+  @media(min-width:960px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)} .results{position:sticky;top:92px}}
+  .card{border-radius:28px;padding:26px 24px}
+  .card h2{font-size:24px;letter-spacing:-.5px;margin:0 0 4px}
+  .card .hint{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:700;font-size:14.5px;margin-bottom:7px;color:var(--ink)}
+  label .opt{font-weight:500;color:var(--muted);font-size:13px}
+  .field small{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
+  input[type="text"],textarea,select{
+    width:100%;background:#ffffff;color:#111111;
+    border:1.5px solid #ccd9f6;border-radius:14px;
+    padding:12px 14px;font-size:16px;font-family:inherit;min-height:50px;
+    box-shadow:inset 0 1px 3px rgba(23,52,140,.06);
+  }
+  textarea{resize:vertical;min-height:86px;line-height:1.5}
+  select{cursor:pointer}
+  select option{background:#ffffff;color:#111111}
+  input::placeholder,textarea::placeholder{color:#8a94a8}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(36,86,230,.20)}
+  .row2{display:grid;grid-template-columns:1fr;gap:0 14px}
+  @media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+  .divider{border:none;border-top:1px solid var(--line);margin:24px 0 20px}
+  .subhead{font-size:17.5px;margin:0 0 4px;letter-spacing:-.2px}
+  .subhint{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  button{font-family:inherit}
+  .btn{
+    min-height:50px;padding:12px 22px;border-radius:999px;cursor:pointer;text-decoration:none;
+    font-size:15px;font-weight:800;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,var(--blue2),var(--blue) 65%);color:#fff;
+    box-shadow:0 14px 28px rgba(36,86,230,.38), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn:hover{filter:brightness(1.07)}
+  .btn.dark{background:#0b0e17;box-shadow:0 14px 28px rgba(11,14,23,.30), inset 0 1px 0 rgba(255,255,255,.25)}
+  .btn.ghost{background:rgba(255,255,255,.8);color:var(--ink);border-color:#ccd9f6;box-shadow:0 6px 16px rgba(23,52,140,.10)}
+  .btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.small{min-height:40px;padding:8px 16px;font-size:13.5px}
+  /* ---------- results ---------- */
+  .scorebox{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .gauge{
+    --p:0;width:152px;height:152px;border-radius:50%;flex:0 0 auto;position:relative;display:grid;place-items:center;
+    background:conic-gradient(var(--blue) calc(var(--p)*1%),#d7e3fb 0);
+    box-shadow:0 18px 38px rgba(36,86,230,.28);
+  }
+  .gauge::before{content:"";position:absolute;inset:12px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:inset 0 2px 10px rgba(23,52,140,.12)}
+  .gauge .val{position:relative;text-align:center}
+  .gauge .num{font-size:46px;font-weight:800;letter-spacing:-1px;line-height:1;color:var(--ink)}
+  .gauge .of{font-size:13px;color:var(--muted);font-weight:600}
+  .level{font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--blue);margin:0 0 4px}
+  .leveldesc{color:var(--muted);margin:0;max-width:390px;font-size:14.5px}
+  .areas{margin-top:22px;display:grid;gap:15px}
+  .area .top{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+  .area .pts{color:var(--blue);font-weight:800;white-space:nowrap}
+  .bar{height:10px;border-radius:999px;background:#d7e3fb;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:width .5s ease}
+  .area .why{color:var(--muted);font-size:13px;margin-top:5px}
+  details.criteria{margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:4px 16px;background:rgba(255,255,255,.65)}
+  details.criteria summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:700;color:var(--blue);font-size:14.5px}
+  details.criteria ul{margin:4px 0 14px;padding-left:18px;color:var(--muted);font-size:13.5px}
+  details.criteria li{margin-bottom:5px}
+  details.criteria li b{color:var(--ink)}
+  .out{margin-top:24px}
+  .out .head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+  .out h3{font-size:19px;letter-spacing:-.3px;margin:0}
+  .textbox{
+    background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:16px;
+    padding:16px;white-space:pre-wrap;word-break:break-word;font-size:15px;color:var(--ink);
+    box-shadow:inset 0 1px 0 #fff;
+  }
+  .textbox .alt{display:block;padding:11px 0;border-bottom:1px dashed #c4d4f5}
+  .textbox .alt:first-child{padding-top:0}
+  .textbox .alt:last-child{border-bottom:none;padding-bottom:0}
+  .textbox .alt .tag2{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+  ul.check{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  ul.check li{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-size:14.5px}
+  ul.check .pri{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-top:2px}
+  .pri.alta{background:#fde3da;color:#9c3a1c}
+  .pri.media{background:#fff0c9;color:#7a5b00}
+  .pri.bassa{background:#dcf2e2;color:#1e6b38}
+  .empty{color:var(--muted);font-size:14.5px;border:1.5px dashed #b9cdf3;border-radius:16px;padding:20px;text-align:center;background:rgba(255,255,255,.55)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  /* ---------- banner / faq / footer ---------- */
+  .banner{
+    margin-top:26px;border-radius:28px;padding:30px 28px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(125deg,#0b0e17 20%,#12265e 68%,var(--blue) 130%);
+    box-shadow:0 28px 60px rgba(11,20,60,.40);
+  }
+  .banner h2{margin:0 0 8px;font-size:clamp(22px,3.6vw,30px);letter-spacing:-.6px}
+  .banner p{margin:0;color:#c9d8ff;max-width:760px;font-size:15.5px}
+  .faq{margin-top:26px;border-radius:28px;padding:26px 24px;scroll-margin-top:96px}
+  .faq h2{margin:0 0 14px;font-size:24px;letter-spacing:-.5px}
+  .faq details{border-top:1px solid var(--line);padding:2px 0}
+  .faq summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-size:15.5px}
+  .faq details p{margin:0 0 16px;color:var(--muted);font-size:14.5px;max-width:820px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,20px);background:#0b0e17;color:#fff;font-weight:700;
+    padding:13px 22px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease;z-index:60;max-width:92vw;text-align:center;
+    box-shadow:0 16px 36px rgba(11,14,23,.40);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  footer{margin-top:30px;border-radius:28px;background:#0b0e17;color:#aeb9d4;padding:28px 26px;text-align:center;font-size:13.5px}
+  footer .fbrand{font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fff;font-size:14px}
+  footer p{margin:8px auto 0;max-width:720px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar glass">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">in</div>
+      <div>
+        <div class="name">Digital Creator Lab</div>
+        <div class="tag">Discover · Create · Sell</div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#app" id="navAudit"></a>
+      <a href="#come-funziona" id="navHow"></a>
+      <a href="#faq" id="navFaq">FAQ</a>
+    </nav>
+    <div class="langbar" role="group" aria-label="Lingua / Language">
+      <button type="button" id="langIt" aria-pressed="true">Italiano</button>
+      <button type="button" id="langEn" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow glass"><span class="dot" aria-hidden="true"></span><span id="eyebrowText"></span></span>
+      <h1 id="hTitle"></h1>
+      <p class="subtitle" id="hSub"></p>
+      <div class="herobtns">
+        <a class="btn" href="#app" id="heroStart"></a>
+        <button type="button" class="btn ghost" id="heroExample"></button>
+      </div>
+      <ol class="steps" id="hSteps"></ol>
+    </div>
+    <div class="preview glass" aria-hidden="true">
+      <span class="exchip" id="previewChip"></span>
+      <div class="inner">
+        <div class="avatar">in</div>
+        <p class="pname" id="previewName"></p>
+        <p class="phead" id="previewHead"></p>
+        <div class="prow">
+          <div class="ring"><b>87</b></div>
+          <div>
+            <div class="plabel" id="previewLabel"></div>
+            <div class="psub" id="previewSub"></div>
+          </div>
+        </div>
+        <div class="pbars" id="previewBars"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="features" id="come-funziona" aria-label="Caratteristiche">
+    <article class="feature glass">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+      <h3 id="feat1T"></h3><p id="feat1P"></p>
+    </article>
+    <article class="feature glass">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <h3 id="feat2T"></h3><p id="feat2P"></p>
+    </article>
+    <article class="feature glass">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3 id="feat3T"></h3><p id="feat3P"></p>
+    </article>
+  </section>
+
+  <div class="grid" id="app">
+    <!-- ============ FORM ============ -->
+    <section class="card glass" aria-labelledby="formTitle">
+      <h2 id="formTitle"></h2>
+      <p class="hint" id="formHint"></p>
+      <form id="auditForm" autocomplete="off">
+        <div class="field">
+          <label for="fName" id="lName"></label>
+          <input type="text" id="fName">
+        </div>
+        <div class="field">
+          <label for="fJob" id="lJob"></label>
+          <input type="text" id="fJob">
+        </div>
+        <div class="field">
+          <label for="fServices" id="lServices"></label>
+          <textarea id="fServices" rows="3"></textarea>
+          <small id="sServices"></small>
+        </div>
+        <div class="field">
+          <label for="fTarget" id="lTarget"></label>
+          <input type="text" id="fTarget">
+        </div>
+        <div class="field">
+          <label for="fProof" id="lProof"></label>
+          <textarea id="fProof" rows="4"></textarea>
+          <small id="sProof"></small>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fGoal" id="lGoal"></label>
+            <select id="fGoal"></select>
+          </div>
+          <div class="field">
+            <label for="fCta" id="lCta"></label>
+            <input type="text" id="fCta">
+          </div>
+        </div>
+        <div class="field">
+          <label for="fHeadline" id="lHeadline"></label>
+          <textarea id="fHeadline" rows="2"></textarea>
+          <small id="sHeadline"></small>
+        </div>
+        <div class="field">
+          <label for="fAbout" id="lAbout"></label>
+          <textarea id="fAbout" rows="4"></textarea>
+        </div>
+
+        <hr class="divider">
+        <h3 class="subhead" id="profileTitle"></h3>
+        <p class="subhint" id="profileHint"></p>
+        <div class="row2" id="profileSelects"></div>
+
+        <div class="btnrow">
+          <button type="button" class="btn" id="btnExample"></button>
+          <button type="button" class="btn ghost" id="btnClear"></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="card glass results" aria-labelledby="resTitle">
+      <h2 id="resTitle"></h2>
+      <p class="hint" id="resHint"></p>
+
+      <div class="scorebox">
+        <div class="gauge" id="gauge" role="img" aria-label="">
+          <div class="val"><div class="num" id="scoreNum">0</div><div class="of">/ 100</div></div>
+        </div>
+        <div>
+          <p class="level" id="levelName"></p>
+          <p class="leveldesc" id="levelDesc"></p>
+        </div>
+      </div>
+
+      <div class="areas" id="areas"></div>
+
+      <details class="criteria">
+        <summary id="criteriaTitle"></summary>
+        <ul id="criteriaList"></ul>
+      </details>
+
+      <div id="outputs"></div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btnCopyAll"></button>
+        <button type="button" class="btn ghost" id="btnDownload"></button>
+        <button type="button" class="btn ghost" id="btnSaveData"></button>
+        <button type="button" class="btn ghost" id="btnImport"></button>
+        <input type="file" id="fileImport" accept=".json,application/json" hidden>
+      </div>
+      <p class="note" id="saveNote"></p>
+      <p class="note" id="disclaimer"></p>
+    </section>
+  </div>
+
+  <section class="banner">
+    <h2 id="bannerTitle"></h2>
+    <p id="bannerText"></p>
+  </section>
+
+  <section class="faq glass" id="faq">
+    <h2 id="faqTitle"></h2>
+    <div id="faqList"></div>
+  </section>
+
+  <footer>
+    <div class="fbrand">Digital Creator Lab</div>
+    <p id="footText"></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= i18n ================= */
+var T = {
+it:{
+  title:'Audit Profilo <span class="gold">LinkedIn</span> Pro',
+  sub:"Scopri quanto è chiaro e convincente il tuo profilo LinkedIn: punteggio trasparente da 0 a 100, headline pronte, sezione Informazioni riscritta e checklist di miglioramento. Gratis, senza registrazione.",
+  steps:["Inserisci i tuoi dati","Leggi il punteggio","Copia i testi pronti"],
+  formTitle:"I tuoi dati", formHint:"Compila quello che hai: più dettagli inserisci, più preciso è l'audit. Il punteggio si aggiorna mentre scrivi.",
+  lName:'Nome e cognome <span class="opt">(facoltativo)</span>', pName:"Es. Mario Rossi",
+  lJob:"La tua professione", pJob:"Es. Consulente marketing, Video maker, Commercialista…",
+  lServices:"Servizi che offri", pServices:"Es. gestione social, video brevi, web app su misura",
+  sServices:"Separali con una virgola. Tre servizi chiari valgono più di dieci generici.",
+  lTarget:"Chi vuoi raggiungere (clienti target)", pTarget:"Es. piccole imprese e creator che vogliono vendere online",
+  lProof:"Esperienza e risultati", pProof:"Es. 6 anni di esperienza, 40+ progetti completati, +120% di richieste per un cliente in 3 mesi…",
+  sProof:"Numeri concreti (anni, progetti, percentuali) rendono il profilo molto più credibile.",
+  lGoal:"Il tuo obiettivo su LinkedIn",
+  goals:{clienti:"Trovare clienti",lavoro:"Trovare lavoro",visibilita:"Aumentare la visibilità",collaborazioni:"Creare collaborazioni",autorevolezza:"Costruire autorevolezza"},
+  lCta:"Call to action desiderata", pCta:"Es. Scrivimi in privato per una consulenza gratuita",
+  lHeadline:'Headline attuale <span class="opt">(facoltativa)</span>', pHeadline:"Copia qui la headline che hai ora su LinkedIn",
+  sHeadline:"Se la lasci vuota, l'audit valuta la chiarezza da professione e servizi.",
+  lAbout:'Sezione "Informazioni" attuale <span class="opt">(facoltativa)</span>', pAbout:"Copia qui il testo attuale della tua sezione Informazioni, se ce l'hai",
+  profileTitle:"Com'è fatto oggi il tuo profilo?",
+  profileHint:"Rispondi con sincerità: queste voci valgono punti veri nel punteggio.",
+  profileFields:{
+    photo:"Foto profilo professionale", cover:"Immagine di copertina personalizzata",
+    experience:"Sezione Esperienza compilata", skills:"Competenze inserite (almeno 5)",
+    recommendations:"Raccomandazioni ricevute", content:"Pubblichi contenuti con regolarità",
+    contact:"Contatti / link visibili sul profilo"
+  },
+  yesno:{yes:"Sì, è a posto",partial:"In parte / da migliorare",no:"No, manca"},
+  btnExample:"Prova con un esempio", btnClear:"Svuota tutto",
+  resTitle:"Il tuo audit", resHint:"Punteggio calcolato solo sui dati che hai inserito qui, con criteri dichiarati uno per uno.",
+  levels:[
+    [0,"Da costruire","Il profilo ha bisogno delle basi: professione chiara, servizi, pubblico e una call to action. Parti dalla checklist qui sotto."],
+    [35,"In crescita","Le basi ci sono, ma mancano prove, completezza o una direzione chiara. Pochi interventi mirati possono fare una grande differenza."],
+    [55,"Solido","Profilo chiaro e credibile. Ora lavora sui dettagli: prove più forti, contenuti e una CTA impossibile da ignorare."],
+    [75,"Professionale","Profilo forte e ben costruito. Rifinisci headline e Informazioni con i testi qui sotto e mantieni costanza nei contenuti."],
+    [90,"Eccellente","Profilo di alto livello: chiaro, credibile e orientato all'azione. Continua a pubblicare e raccogli nuove raccomandazioni."]
+  ],
+  areas:{clarity:"Chiarezza del posizionamento",offer:"Offerta e pubblico",proof:"Credibilità e prove",complete:"Completezza del profilo",cta:"Call to action e contatti"},
+  criteriaTitle:"Come viene calcolato il punteggio (criteri trasparenti)",
+  criteria:[
+    ["Chiarezza (max 20)","professione definita (6), headline presente e di lunghezza giusta (8), servizi citati nella headline (3), pubblico citato nella headline (3)."],
+    ["Offerta e pubblico (max 20)","numero di servizi elencati (8), pubblico target descritto (6), obiettivo scelto (3), servizi descritti con dettaglio (3)."],
+    ["Credibilità e prove (max 20)","esperienza raccontata (8), numeri e risultati concreti (6), raccomandazioni (3), contenuti pubblicati con regolarità (3)."],
+    ["Completezza (max 20)","foto professionale (4), copertina (3), sezione Informazioni (6), Esperienza compilata (4), competenze (3)."],
+    ["Call to action (max 20)","CTA presente e chiara (8), verbo d'azione (5), contatti o link visibili (4), coerenza con l'obiettivo (3)."]
+  ],
+  outHeadlines:"3 headline pronte da usare", outAbout:"Sezione Informazioni riscritta",
+  outCover:"Frase per la copertina", outCta:"Call to action consigliate",
+  outChecklist:"Checklist di miglioramento", outPost:"Post LinkedIn da condividere",
+  copy:"Copia", copied:"Copiato! Pronto da incollare.",
+  copyAll:"Copia tutto l'audit", download:"Scarica audit (.txt)",
+  saveData:"Salva i dati (.json)", importData:"Ricarica dati salvati",
+  saveNote:"Salvataggio locale: scarica il file dei dati sul tuo dispositivo e ricaricalo quando vuoi con «Ricarica dati salvati». Nessun dato viene inviato online.",
+  disclaimer:"Nota onesta: questo audit si basa esclusivamente sui dati che inserisci in questa pagina. Non analizza automaticamente il tuo profilo LinkedIn reale e non promette follower, clienti o lavoro: ti aiuta a presentare meglio ciò che fai.",
+  footText:"Audit Profilo LinkedIn Pro — strumento gratuito Digital Creator Lab. Per app personalizzate per il tuo lavoro o il tuo brand, contattaci in privato in chat.",
+  emptyOut:"Compila almeno professione, servizi e pubblico target: qui compariranno headline, testi e checklist su misura.",
+  imported:"Dati ricaricati correttamente.", importError:"File non valido: scegli un file di dati salvato da questa app.",
+  pri:{alta:"Priorità alta",media:"Priorità media",bassa:"Priorità bassa"},
+  checkOk:"Ottimo lavoro: nessun intervento urgente. Mantieni il profilo aggiornato e pubblica con costanza.",
+  altTag:"Alternativa",
+  example:{
+    name:"Gian — Digital Creator Lab", job:"Creator digitale e sviluppatore di web app",
+    services:"web app su misura, video brevi ASMR e motivazionali, contenuti social, prodotti digitali",
+    target:"creator, freelance e piccole attività che vogliono farsi notare online",
+    proof:"Ho creato e pubblicato più di 8 web app gratuite per creator (generatori di caption, calendari contenuti, preventivi rapidi), video brevi con migliaia di visualizzazioni e una linea di prodotti digitali. Ogni settimana pubblico nuovi strumenti e contenuti.",
+    goal:"clienti", cta:"Scrivimi in privato in chat per un'app personalizzata",
+    headline:"Creator digitale | Web app e video per creator e freelance | Digital Creator Lab",
+    about:"Creo strumenti digitali semplici e video che si fanno guardare. Con Digital Creator Lab realizzo web app gratuite per creator e freelance e contenuti brevi per social.",
+    profile:{photo:"yes",cover:"yes",experience:"partial",skills:"yes",recommendations:"no",content:"yes",contact:"yes"}
+  }
+},
+en:{
+  title:'LinkedIn Profile <span class="gold">Audit</span> Pro',
+  sub:"Find out how clear and convincing your LinkedIn profile is: a transparent 0–100 score, ready-to-use headlines, a rewritten About section and an improvement checklist. Free, no sign-up.",
+  steps:["Enter your details","Read your score","Copy the ready texts"],
+  formTitle:"Your details", formHint:"Fill in what you have: the more detail you add, the more accurate the audit. The score updates as you type.",
+  lName:'Full name <span class="opt">(optional)</span>', pName:"E.g. Jane Smith",
+  lJob:"Your profession", pJob:"E.g. Marketing consultant, Video maker, Accountant…",
+  lServices:"Services you offer", pServices:"E.g. social media management, short videos, custom web apps",
+  sServices:"Separate them with commas. Three clear services beat ten generic ones.",
+  lTarget:"Who you want to reach (target clients)", pTarget:"E.g. small businesses and creators who want to sell online",
+  lProof:"Experience and results", pProof:"E.g. 6 years of experience, 40+ completed projects, +120% enquiries for a client in 3 months…",
+  sProof:"Concrete numbers (years, projects, percentages) make your profile far more credible.",
+  lGoal:"Your goal on LinkedIn",
+  goals:{clienti:"Find clients",lavoro:"Find a job",visibilita:"Grow visibility",collaborazioni:"Build partnerships",autorevolezza:"Build authority"},
+  lCta:"Desired call to action", pCta:"E.g. Message me for a free consultation",
+  lHeadline:'Current headline <span class="opt">(optional)</span>', pHeadline:"Paste the headline currently on your LinkedIn profile",
+  sHeadline:"If you leave it empty, clarity is judged from your profession and services.",
+  lAbout:'Current "About" section <span class="opt">(optional)</span>', pAbout:"Paste your current About text here, if you have one",
+  profileTitle:"How is your profile set up today?",
+  profileHint:"Answer honestly: these items earn real points in your score.",
+  profileFields:{
+    photo:"Professional profile photo", cover:"Custom banner image",
+    experience:"Experience section filled in", skills:"Skills added (at least 5)",
+    recommendations:"Recommendations received", content:"You post content regularly",
+    contact:"Contact details / links visible"
+  },
+  yesno:{yes:"Yes, it's done",partial:"Partly / needs work",no:"No, it's missing"},
+  btnExample:"Try an example", btnClear:"Clear everything",
+  resTitle:"Your audit", resHint:"Score calculated only from the data you enter here, with every criterion declared.",
+  levels:[
+    [0,"Needs building","Your profile needs the basics: a clear profession, services, audience and a call to action. Start with the checklist below."],
+    [35,"Growing","The basics are there, but proof, completeness or clear direction are missing. A few focused fixes can make a big difference."],
+    [55,"Solid","A clear, credible profile. Now work on the details: stronger proof, content, and a CTA that's impossible to ignore."],
+    [75,"Professional","A strong, well-built profile. Polish your headline and About with the texts below and keep posting consistently."],
+    [90,"Excellent","A top-level profile: clear, credible and action-oriented. Keep publishing and collecting new recommendations."]
+  ],
+  areas:{clarity:"Positioning clarity",offer:"Offer and audience",proof:"Credibility and proof",complete:"Profile completeness",cta:"Call to action and contact"},
+  criteriaTitle:"How the score is calculated (transparent criteria)",
+  criteria:[
+    ["Clarity (max 20)","defined profession (6), headline present and right length (8), services mentioned in the headline (3), audience mentioned in the headline (3)."],
+    ["Offer and audience (max 20)","number of services listed (8), target audience described (6), goal selected (3), services described in detail (3)."],
+    ["Credibility and proof (max 20)","experience described (8), concrete numbers and results (6), recommendations (3), regular content (3)."],
+    ["Completeness (max 20)","professional photo (4), banner (3), About section (6), Experience filled in (4), skills (3)."],
+    ["Call to action (max 20)","clear CTA present (8), action verb (5), visible contact or links (4), alignment with your goal (3)."]
+  ],
+  outHeadlines:"3 ready-to-use headlines", outAbout:"Rewritten About section",
+  outCover:"Banner phrase", outCta:"Recommended calls to action",
+  outChecklist:"Improvement checklist", outPost:"LinkedIn post to share",
+  copy:"Copy", copied:"Copied! Ready to paste.",
+  copyAll:"Copy the full audit", download:"Download audit (.txt)",
+  saveData:"Save data (.json)", importData:"Reload saved data",
+  saveNote:"Local saving: download the data file to your device and reload it anytime with “Reload saved data”. No data is sent online.",
+  disclaimer:"Honest note: this audit is based solely on the data you enter on this page. It does not automatically analyse your real LinkedIn profile and does not promise followers, clients or jobs: it helps you present what you do, better.",
+  footText:"LinkedIn Profile Audit Pro — a free Digital Creator Lab tool. For custom apps for your work or brand, message us privately in chat.",
+  emptyOut:"Fill in at least your profession, services and target audience: tailored headlines, texts and checklist will appear here.",
+  imported:"Data reloaded successfully.", importError:"Invalid file: choose a data file saved from this app.",
+  pri:{alta:"High priority",media:"Medium priority",bassa:"Low priority"},
+  checkOk:"Great work: no urgent fixes. Keep your profile updated and post consistently.",
+  altTag:"Option",
+  example:{
+    name:"Gian — Digital Creator Lab", job:"Digital creator and web app developer",
+    services:"custom web apps, short ASMR and motivational videos, social content, digital products",
+    target:"creators, freelancers and small businesses who want to stand out online",
+    proof:"I have built and published 8+ free web apps for creators (caption generators, content calendars, quick quote tools), short videos with thousands of views and a line of digital products. I publish new tools and content every week.",
+    goal:"clienti", cta:"Message me privately in chat for a custom app",
+    headline:"Digital creator | Web apps and videos for creators and freelancers | Digital Creator Lab",
+    about:"I build simple digital tools and videos people actually watch. With Digital Creator Lab I create free web apps for creators and freelancers, plus short social content.",
+    profile:{photo:"yes",cover:"yes",experience:"partial",skills:"yes",recommendations:"no",content:"yes",contact:"yes"}
+  }
+}};
+
+var lang = "it";
+var PROFILE_KEYS = ["photo","cover","experience","skills","recommendations","content","contact"];
+var $ = function(id){ return document.getElementById(id); };
+
+/* ================= helpers ================= */
+function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function words(s){ return (String(s||"").trim().match(/\S+/g)||[]).length; }
+function cap(s){ s=String(s||"").trim(); return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+function trimEnd(s,max){ s=String(s||"").trim(); if(s.length<=max) return s; var cut=s.slice(0,max); var sp=cut.lastIndexOf(" "); return (sp>40?cut.slice(0,sp):cut).replace(/[\s,;|·-]+$/,"")+"…"; }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600); }
+function copyText(text){
+  function done(){ toast(T[lang].copied); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+function download(filename, text, type){
+  var blob=new Blob([text],{type:type||"text/plain;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+}
+
+/* ================= state ================= */
+function collect(){
+  var profile={};
+  PROFILE_KEYS.forEach(function(k){ profile[k]=$("pf_"+k).value; });
+  return {
+    name:$("fName").value.trim(), job:$("fJob").value.trim(),
+    services:$("fServices").value.trim(), target:$("fTarget").value.trim(),
+    proof:$("fProof").value.trim(), goal:$("fGoal").value,
+    cta:$("fCta").value.trim(), headline:$("fHeadline").value.trim(),
+    about:$("fAbout").value.trim(), profile:profile, lang:lang
+  };
+}
+function apply(d){
+  $("fName").value=d.name||""; $("fJob").value=d.job||"";
+  $("fServices").value=d.services||""; $("fTarget").value=d.target||"";
+  $("fProof").value=d.proof||""; $("fGoal").value=d.goal||"clienti";
+  $("fCta").value=d.cta||""; $("fHeadline").value=d.headline||"";
+  $("fAbout").value=d.about||"";
+  PROFILE_KEYS.forEach(function(k){ if(d.profile && d.profile[k]) $("pf_"+k).value=d.profile[k]; });
+}
+function serviceList(d){
+  return d.services.split(/[,\n;]+/).map(function(s){return s.trim();}).filter(Boolean);
+}
+
+/* ================= scoring ================= */
+function yn(v,full){ return v==="yes"?full : v==="partial"?Math.round(full/2) : 0; }
+function score(d){
+  var svc=serviceList(d), areas={}, notes={};
+  var it = lang==="it";
+
+  /* Clarity /20 */
+  var c=0, cn=[];
+  if(words(d.job)>=2){c+=6;} else if(d.job){c+=3;}
+  if(!d.job) cn.push(it?"manca la professione":"profession missing");
+  if(d.headline){
+    var hl=d.headline.length;
+    if(hl>=40 && hl<=180) c+=8; else if(hl>=20) c+=5; else c+=2;
+    var low=d.headline.toLowerCase();
+    var svcIn=svc.some(function(s){ return s.length>3 && low.indexOf(s.toLowerCase().slice(0,Math.min(8,s.length)))>-1; });
+    if(svcIn) c+=3; else cn.push(it?"la headline non cita i servizi":"headline doesn't mention services");
+    var tgtWords=d.target.toLowerCase().split(/\s+/).filter(function(w){return w.length>4;});
+    if(tgtWords.some(function(w){return low.indexOf(w)>-1;})) c+=3;
+    else cn.push(it?"la headline non cita il pubblico":"headline doesn't mention the audience");
+  } else {
+    if(d.job && svc.length) c+=6; else if(d.job) c+=3;
+    cn.push(it?"headline attuale non inserita":"current headline not entered");
+  }
+  areas.clarity=Math.min(20,c); notes.clarity=cn;
+
+  /* Offer /20 */
+  var o=0, on=[];
+  o += svc.length>=3?8 : svc.length===2?6 : svc.length===1?3 : 0;
+  if(svc.length<3) on.push(it?"elenca almeno 3 servizi":"list at least 3 services");
+  o += words(d.target)>=5?6 : words(d.target)>=2?4 : d.target?2:0;
+  if(words(d.target)<5) on.push(it?"descrivi meglio il pubblico target":"describe your target audience better");
+  o += d.goal?3:0;
+  o += d.services.length>=60?3 : d.services.length>=30?2 : d.services?1:0;
+  areas.offer=Math.min(20,o); notes.offer=on;
+
+  /* Proof /20 */
+  var p=0, pn=[];
+  var pw=words(d.proof);
+  p += pw>=40?8 : pw>=20?6 : pw>=8?4 : pw>0?2:0;
+  if(pw<20) pn.push(it?"racconta di più esperienza e risultati":"say more about experience and results");
+  var nums=(d.proof.match(/\d+/g)||[]).length;
+  p += nums>=2?6 : nums===1?4:0;
+  if(nums===0) pn.push(it?"aggiungi numeri concreti (anni, progetti, %)":"add concrete numbers (years, projects, %)");
+  p += yn(d.profile.recommendations,3);
+  if(d.profile.recommendations!=="yes") pn.push(it?"raccogli raccomandazioni":"collect recommendations");
+  p += yn(d.profile.content,3);
+  if(d.profile.content!=="yes") pn.push(it?"pubblica contenuti con regolarità":"post content regularly");
+  areas.proof=Math.min(20,p); notes.proof=pn;
+
+  /* Completeness /20 */
+  var k=0, kn=[];
+  k += yn(d.profile.photo,4);  if(d.profile.photo!=="yes") kn.push(it?"foto profilo professionale":"professional profile photo");
+  k += yn(d.profile.cover,3);  if(d.profile.cover!=="yes") kn.push(it?"copertina personalizzata":"custom banner");
+  var aw=words(d.about);
+  k += aw>=60?6 : aw>=30?4 : aw>=10?2 : aw>0?1:0;
+  if(aw<30) kn.push(it?"sezione Informazioni da scrivere o ampliare":"About section to write or expand");
+  k += yn(d.profile.experience,4); if(d.profile.experience!=="yes") kn.push(it?"sezione Esperienza da completare":"Experience section to complete");
+  k += yn(d.profile.skills,3); if(d.profile.skills!=="yes") kn.push(it?"aggiungi almeno 5 competenze":"add at least 5 skills");
+  areas.complete=Math.min(20,k); notes.complete=kn;
+
+  /* CTA /20 */
+  var a=0, an=[];
+  var cw=words(d.cta);
+  a += cw>=5?8 : cw>=3?6 : cw>0?3:0;
+  if(!d.cta) an.push(it?"manca una call to action":"call to action missing");
+  var verbs = it ? /(scriv|contatt|prenot|richied|parliam|chiam|visita|scopri|prova|invia|fissa)/i
+                 : /(message|contact|book|request|call|visit|discover|try|send|schedule|let's talk)/i;
+  if(d.cta && verbs.test(d.cta)) a+=5; else if(d.cta) an.push(it?"usa un verbo d'azione nella CTA":"use an action verb in your CTA");
+  a += yn(d.profile.contact,4);
+  if(d.profile.contact!=="yes") an.push(it?"rendi visibili contatti o link":"make contact details or links visible");
+  var goalWords={clienti:/(client|consulenz|preventiv|app|serviz|collabor)/i,lavoro:/(lavoro|opportunit|ruolo|posizion|assunzion)/i,visibilita:/(segu|contenut|post|community)/i,collaborazioni:/(collabor|partner|progett|insieme)/i,autorevolezza:/(segu|contenut|consigli|esperienz)/i};
+  var goalWordsEn={clienti:/(client|consult|quote|app|service|work with)/i,lavoro:/(job|opportunit|role|position|hiring)/i,visibilita:/(follow|content|post|community)/i,collaborazioni:/(partner|collaborat|project|together)/i,autorevolezza:/(follow|content|tips|experience)/i};
+  if(d.cta && (it?goalWords:goalWordsEn)[d.goal] && (it?goalWords:goalWordsEn)[d.goal].test(d.cta)) a+=3;
+  else if(d.cta) an.push(it?"allinea la CTA al tuo obiettivo":"align your CTA with your goal");
+  areas.cta=Math.min(20,a); notes.cta=an;
+
+  var total=areas.clarity+areas.offer+areas.proof+areas.complete+areas.cta;
+  return {areas:areas, notes:notes, total:total};
+}
+
+/* ================= generated texts ================= */
+function generate(d, sc){
+  var it=lang==="it", svc=serviceList(d);
+  var job=cap(d.job), target=d.target.replace(/\.$/,"");
+  var s1=svc[0]||"", s2=svc[1]||"", s3=svc[2]||"";
+  var svcJoin=svc.slice(0,3).join(", ");
+  var help = it ? "Aiuto " : "I help ";
+  var headlines=[];
+  if(it){
+    headlines.push(trimEnd(job+" | "+cap(svcJoin)+(target?" per "+target:""),220));
+    headlines.push(trimEnd(help+(target||"professionisti e attività")+" con "+(svcJoin||"servizi su misura")+" | "+job,220));
+    headlines.push(trimEnd(job+(s1?" — "+cap(s1):"")+(s2?" · "+cap(s2):"")+(target?" | Per "+target:""),220));
+  } else {
+    headlines.push(trimEnd(job+" | "+cap(svcJoin)+(target?" for "+target:""),220));
+    headlines.push(trimEnd(help+(target||"professionals and businesses")+" with "+(svcJoin||"tailored services")+" | "+job,220));
+    headlines.push(trimEnd(job+(s1?" — "+cap(s1):"")+(s2?" · "+cap(s2):"")+(target?" | For "+target:""),220));
+  }
+  var ctaFinal = d.cta ? cap(d.cta.replace(/\.$/,""))+"." : defaultCta(d.goal)[0];
+  var about;
+  if(it){
+    about = (d.name? "Sono "+d.name.replace(/\s*[—-].*$/,"")+", ":"")+ (d.job? d.job.charAt(0).toLowerCase()+d.job.slice(1):"professionista")+".\n\n"
+      + help+(target||"chi vuole crescere online")+" con "+(svcJoin||"servizi chiari e su misura")+".\n\n"
+      + (d.proof? cap(d.proof.replace(/\s+$/,""))+( /[.!?]$/.test(d.proof.trim())?"":"." )+"\n\n":"")
+      + "Il mio obiettivo su LinkedIn: "+goalPhrase(d.goal)+".\n\n"
+      + "👉 "+ctaFinal;
+  } else {
+    about = (d.name? "I'm "+d.name.replace(/\s*[—-].*$/,"")+", a ":"I'm a ")+(d.job||"professional")+".\n\n"
+      + help+(target||"people who want to grow online")+" with "+(svcJoin||"clear, tailored services")+".\n\n"
+      + (d.proof? cap(d.proof.replace(/\s+$/,""))+( /[.!?]$/.test(d.proof.trim())?"":"." )+"\n\n":"")
+      + "My goal on LinkedIn: "+goalPhrase(d.goal)+".\n\n"
+      + "👉 "+ctaFinal;
+  }
+  var cover = it
+    ? trimEnd(cap(svcJoin||job)+(target?" — per "+target:""),110)
+    : trimEnd(cap(svcJoin||job)+(target?" — for "+target:""),110);
+  var ctas = defaultCta(d.goal);
+  if(d.cta) ctas=[ctaFinal].concat(ctas.filter(function(x){return x!==ctaFinal;})).slice(0,3);
+
+  /* checklist */
+  var check=[];
+  function add(pri,text){ check.push({pri:pri,text:text}); }
+  if(!d.headline) add("alta", it?"Inserisci una headline chiara: usa una delle 3 proposte qui sopra (professione + servizi + pubblico).":"Add a clear headline: use one of the 3 options above (profession + services + audience).");
+  else if(d.headline.length<40) add("alta", it?"La tua headline è troppo corta: aggiungi servizi e pubblico a cui ti rivolgi.":"Your headline is too short: add your services and who you serve.");
+  if(svc.length<3) add("alta", it?"Elenca almeno 3 servizi concreti, così chi visita il profilo capisce subito cosa puoi fare per lui.":"List at least 3 concrete services so visitors instantly understand what you can do for them.");
+  if(words(d.target)<5) add("media", it?"Definisci meglio il pubblico target: chi sono, cosa vogliono, che problema risolvi.":"Define your target audience better: who they are, what they want, which problem you solve.");
+  if(!/\d/.test(d.proof)) add("alta", it?"Aggiungi numeri alle prove: anni di esperienza, progetti completati, risultati in percentuale.":"Add numbers to your proof: years of experience, completed projects, results in percentages.");
+  if(words(d.proof)<20) add("media", it?"Amplia esperienza e risultati nella sezione Informazioni usando il testo generato qui sopra.":"Expand your experience and results in the About section using the text generated above.");
+  if(d.profile.photo!=="yes") add("alta", it?"Carica una foto profilo professionale: volto visibile, sfondo pulito, sorriso naturale.":"Upload a professional profile photo: visible face, clean background, natural smile.");
+  if(d.profile.cover!=="yes") add("media", it?"Personalizza la copertina con la frase proposta qui sopra e i tuoi colori.":"Customise your banner with the phrase above and your brand colours.");
+  if(words(d.about)<30) add("alta", it?"Scrivi la sezione Informazioni: parti dal testo generato e personalizzalo con la tua voce.":"Write your About section: start from the generated text and make it your own.");
+  if(d.profile.experience!=="yes") add("media", it?"Completa la sezione Esperienza con ruoli, periodi e risultati per ciascuna esperienza.":"Complete the Experience section with roles, dates and results for each role.");
+  if(d.profile.skills!=="yes") add("bassa", it?"Aggiungi almeno 5 competenze coerenti con i servizi che offri.":"Add at least 5 skills that match the services you offer.");
+  if(d.profile.recommendations!=="yes") add("media", it?"Chiedi una raccomandazione a un cliente o collega soddisfatto: bastano due righe sincere.":"Ask a happy client or colleague for a recommendation: two sincere lines are enough.");
+  if(d.profile.content!=="yes") add("media", it?"Pubblica contenuti con regolarità (anche 1–2 post a settimana): consigli pratici dal tuo lavoro.":"Post content regularly (even 1–2 posts a week): practical tips from your work.");
+  if(!d.cta) add("alta", it?"Aggiungi una call to action chiara in headline o Informazioni: di' esattamente cosa fare per contattarti.":"Add a clear call to action in your headline or About: say exactly how to contact you.");
+  if(d.profile.contact!=="yes") add("media", it?"Rendi visibili contatti o un link (sito, portfolio, prenotazione) nelle informazioni di contatto.":"Make your contact details or a link (website, portfolio, booking) visible in contact info.");
+  var order={alta:0,media:1,bassa:2};
+  check.sort(function(x,y){return order[x.pri]-order[y.pri];});
+
+  /* shareable post */
+  var level=levelFor(sc.total);
+  var post;
+  if(it){
+    post="Ho appena fatto l'audit del mio profilo LinkedIn: "+sc.total+"/100 — livello «"+level[1]+"».\n\n"
+      +"Chiarezza, offerta, credibilità, completezza e call to action: ogni area ha un punteggio trasparente e una checklist per migliorare.\n\n"
+      +"E tu, quanto è chiaro il tuo profilo? Provalo gratis con Audit Profilo LinkedIn Pro di Digital Creator Lab e scrivi il tuo punteggio nei commenti. 👇\n\n"
+      +"Sto anche preparando la rubrica «5 domande in 5 minuti»: interviste brevi a professionisti su clienti, preventivi e lavoro creativo. Se vuoi partecipare, scrivimi in privato in chat.\n\n"
+      +"Per app personalizzate per il tuo lavoro o il tuo brand, contattami in privato in chat.\n\n"
+      +"Digital Creator Lab — Discover. Create. Sell.\n"
+      +"#LinkedIn #PersonalBranding #CreatorEconomy #DigitalCreatorLab";
+  } else {
+    post="I just audited my LinkedIn profile: "+sc.total+"/100 — level “"+level[1]+"”.\n\n"
+      +"Clarity, offer, credibility, completeness and call to action: every area gets a transparent score and a checklist to improve.\n\n"
+      +"How clear is your profile? Try it free with LinkedIn Profile Audit Pro by Digital Creator Lab and share your score in the comments. 👇\n\n"
+      +"I'm also preparing “5 questions in 5 minutes”: short interviews with professionals about clients, quotes and creative work. Want to take part? Message me privately in chat.\n\n"
+      +"For custom apps for your work or brand, message me privately in chat.\n\n"
+      +"Digital Creator Lab — Discover. Create. Sell.\n"
+      +"#LinkedIn #PersonalBranding #CreatorEconomy #DigitalCreatorLab";
+  }
+  return {headlines:headlines, about:about, cover:cover, ctas:ctas, check:check, post:post};
+}
+function goalPhrase(g){
+  var it=lang==="it";
+  var map={
+    clienti: it?"trovare nuovi clienti e collaborazioni di valore":"find new clients and valuable collaborations",
+    lavoro: it?"trovare nuove opportunità di lavoro in linea con le mie competenze":"find new job opportunities that match my skills",
+    visibilita: it?"aumentare la visibilità e far conoscere il mio lavoro":"grow my visibility and showcase my work",
+    collaborazioni: it?"creare collaborazioni con professionisti e attività complementari":"build partnerships with complementary professionals and businesses",
+    autorevolezza: it?"costruire autorevolezza condividendo esperienza e consigli pratici":"build authority by sharing experience and practical advice"
+  };
+  return map[g]||map.clienti;
+}
+function defaultCta(g){
+  var it=lang==="it";
+  var map={
+    clienti: it?["Scrivimi in privato per un preventivo gratuito e senza impegno.","Prenota una breve chiamata conoscitiva: parliamo del tuo progetto.","Contattami in chat e raccontami cosa vuoi realizzare."]
+               :["Message me privately for a free, no-obligation quote.","Book a short intro call: let's talk about your project.","Contact me in chat and tell me what you want to build."],
+    lavoro: it?["Sono aperto a nuove opportunità: scrivimi in privato per parlarne.","Contattami per ruoli in linea con le mie competenze.","Visita il mio profilo e scrivimi se cerchi una figura come la mia."]
+              :["I'm open to new opportunities: message me privately to talk.","Contact me about roles that match my skills.","Visit my profile and message me if you're hiring for a role like mine."],
+    visibilita: it?["Seguimi per consigli pratici ogni settimana.","Segui il mio profilo e attiva la campanella per non perdere i contenuti.","Commenta i miei post: mi piace confrontarmi con la community."]
+                  :["Follow me for practical tips every week.","Follow my profile and turn on notifications so you don't miss new content.","Comment on my posts: I love hearing from the community."],
+    collaborazioni: it?["Scrivimi in privato se vuoi collaborare a un progetto.","Cerco partner complementari: parliamone in chat.","Contattami per costruire insieme qualcosa di valore."]
+                      :["Message me privately if you'd like to collaborate on a project.","I'm looking for complementary partners: let's talk in chat.","Contact me to build something valuable together."],
+    autorevolezza: it?["Seguimi per consigli ed esperienze dal campo.","Scrivimi in privato per un confronto sul tuo progetto.","Condividi i miei contenuti se li trovi utili."]
+                     :["Follow me for field-tested tips and experience.","Message me privately to discuss your project.","Share my content if you find it useful."]
+  };
+  return (map[g]||map.clienti).slice();
+}
+function levelFor(total){
+  var lv=T[lang].levels, cur=lv[0];
+  lv.forEach(function(l){ if(total>=l[0]) cur=l; });
+  return cur;
+}
+
+/* ================= render ================= */
+var lastAuditText="";
+function render(){
+  var t=T[lang], d=collect(), sc=score(d);
+  $("scoreNum").textContent=sc.total;
+  $("gauge").style.setProperty("--p", sc.total);
+  var lv=levelFor(sc.total);
+  $("gauge").setAttribute("aria-label", sc.total+" / 100 — "+lv[1]);
+  $("levelName").textContent=lv[1];
+  $("levelDesc").textContent=lv[2];
+
+  var areasHtml="";
+  ["clarity","offer","proof","complete","cta"].forEach(function(k){
+    var v=sc.areas[k];
+    areasHtml+='<div class="area"><div class="top"><b>'+esc(t.areas[k])+'</b><span class="pts">'+v+' / 20</span></div>'
+      +'<div class="bar"><i style="width:'+(v*5)+'%"></i></div>'
+      +(sc.notes[k].length?'<div class="why">'+esc(cap(sc.notes[k].join(" · ")))+'.</div>':'')
+      +'</div>';
+  });
+  $("areas").innerHTML=areasHtml;
+
+  var hasCore = d.job && d.services && d.target;
+  var out=$("outputs");
+  if(!hasCore){
+    out.innerHTML='<div class="out"><div class="empty">'+esc(t.emptyOut)+'</div></div>';
+    lastAuditText="";
+    return;
+  }
+  var g=generate(d,sc);
+  function block(title, innerHtml, copyValue){
+    return '<div class="out"><div class="head"><h3>'+esc(title)+'</h3>'
+      +'<button type="button" class="btn ghost small" data-copy="'+esc(copyValue)+'">'+esc(t.copy)+'</button></div>'
+      +innerHtml+'</div>';
+  }
+  function alts(list){
+    return '<div class="textbox">'+list.map(function(x,i){
+      return '<span class="alt"><span class="tag2">'+esc(t.altTag)+' '+(i+1)+'</span><br>'+esc(x)+'</span>';
+    }).join("")+'</div>';
+  }
+  var checkHtml = g.check.length
+    ? '<ul class="check">'+g.check.map(function(c){
+        return '<li><span class="pri '+c.pri+'">'+esc(t.pri[c.pri])+'</span><span>'+esc(c.text)+'</span></li>';
+      }).join("")+'</ul>'
+    : '<div class="textbox">'+esc(t.checkOk)+'</div>';
+  var checkText = g.check.length
+    ? g.check.map(function(c){ return "- ["+t.pri[c.pri]+"] "+c.text; }).join("\n")
+    : t.checkOk;
+
+  out.innerHTML =
+      block(t.outHeadlines, alts(g.headlines), g.headlines.join("\n\n"))
+    + block(t.outAbout, '<div class="textbox">'+esc(g.about)+'</div>', g.about)
+    + block(t.outCover, '<div class="textbox">'+esc(g.cover)+'</div>', g.cover)
+    + block(t.outCta, alts(g.ctas), g.ctas.join("\n\n"))
+    + block(t.outChecklist, checkHtml, checkText)
+    + block(t.outPost, '<div class="textbox">'+esc(g.post)+'</div>', g.post);
+
+  lastAuditText =
+    "AUDIT PROFILO LINKEDIN PRO — Digital Creator Lab\n"
+    +(d.name? d.name+"\n":"")
+    +"\n"+(lang==="it"?"Punteggio":"Score")+": "+sc.total+"/100 — "+lv[1]+"\n"
+    +["clarity","offer","proof","complete","cta"].map(function(k){return "- "+t.areas[k]+": "+sc.areas[k]+"/20";}).join("\n")
+    +"\n\n"+t.outHeadlines.toUpperCase()+"\n"+g.headlines.map(function(h,i){return (i+1)+". "+h;}).join("\n")
+    +"\n\n"+t.outAbout.toUpperCase()+"\n"+g.about
+    +"\n\n"+t.outCover.toUpperCase()+"\n"+g.cover
+    +"\n\n"+t.outCta.toUpperCase()+"\n"+g.ctas.map(function(h,i){return (i+1)+". "+h;}).join("\n")
+    +"\n\n"+t.outChecklist.toUpperCase()+"\n"+checkText
+    +"\n\n"+t.outPost.toUpperCase()+"\n"+g.post
+    +"\n\n"+t.disclaimer+"\nDigital Creator Lab — Discover. Create. Sell.";
+}
+
+/* ================= language / static text ================= */
+function buildSelects(){
+  var t=T[lang], goalVal=$("fGoal").value||"clienti";
+  $("fGoal").innerHTML=Object.keys(t.goals).map(function(k){
+    return '<option value="'+k+'">'+esc(t.goals[k])+'</option>';
+  }).join("");
+  $("fGoal").value=goalVal;
+  var prev={};
+  PROFILE_KEYS.forEach(function(k){ var el=$("pf_"+k); prev[k]=el?el.value:"no"; });
+  $("profileSelects").innerHTML=PROFILE_KEYS.map(function(k){
+    return '<div class="field"><label for="pf_'+k+'">'+esc(t.profileFields[k])+'</label>'
+      +'<select id="pf_'+k+'">'
+      +'<option value="yes">'+esc(t.yesno.yes)+'</option>'
+      +'<option value="partial">'+esc(t.yesno.partial)+'</option>'
+      +'<option value="no">'+esc(t.yesno.no)+'</option>'
+      +'</select></div>';
+  }).join("");
+  PROFILE_KEYS.forEach(function(k){ $("pf_"+k).value=prev[k]||"no"; });
+  PROFILE_KEYS.forEach(function(k){ $("pf_"+k).addEventListener("change",render); });
+}
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l;
+  var t=T[l];
+  $("langIt").setAttribute("aria-pressed", l==="it"?"true":"false");
+  $("langEn").setAttribute("aria-pressed", l==="en"?"true":"false");
+  $("hTitle").innerHTML=t.title;
+  $("hSub").textContent=t.sub;
+  $("hSteps").innerHTML=t.steps.map(function(s,i){return '<li class="glass"><span class="n">'+(i+1)+'</span>'+esc(s)+'</li>';}).join("");
+  $("formTitle").textContent=t.formTitle;
+  $("formHint").textContent=t.formHint;
+  $("lName").innerHTML=t.lName; $("fName").placeholder=t.pName;
+  $("lJob").textContent=t.lJob; $("fJob").placeholder=t.pJob;
+  $("lServices").textContent=t.lServices; $("fServices").placeholder=t.pServices; $("sServices").textContent=t.sServices;
+  $("lTarget").textContent=t.lTarget; $("fTarget").placeholder=t.pTarget;
+  $("lProof").textContent=t.lProof; $("fProof").placeholder=t.pProof; $("sProof").textContent=t.sProof;
+  $("lGoal").textContent=t.lGoal;
+  $("lCta").textContent=t.lCta; $("fCta").placeholder=t.pCta;
+  $("lHeadline").innerHTML=t.lHeadline; $("fHeadline").placeholder=t.pHeadline; $("sHeadline").textContent=t.sHeadline;
+  $("lAbout").innerHTML=t.lAbout; $("fAbout").placeholder=t.pAbout;
+  $("profileTitle").textContent=t.profileTitle;
+  $("profileHint").textContent=t.profileHint;
+  $("btnExample").textContent=t.btnExample;
+  $("btnClear").textContent=t.btnClear;
+  $("resTitle").textContent=t.resTitle;
+  $("resHint").textContent=t.resHint;
+  $("criteriaTitle").textContent=t.criteriaTitle;
+  $("criteriaList").innerHTML=t.criteria.map(function(c){return '<li><b>'+esc(c[0])+':</b> '+esc(c[1])+'</li>';}).join("");
+  $("btnCopyAll").textContent=t.copyAll;
+  $("btnDownload").textContent=t.download;
+  $("btnSaveData").textContent=t.saveData;
+  $("btnImport").textContent=t.importData;
+  $("saveNote").textContent=t.saveNote;
+  $("disclaimer").textContent=t.disclaimer;
+  $("footText").textContent=t.footText;
+  fillExtra();
+  buildSelects();
+  render();
+}
+
+/* ================= extra sections i18n ================= */
+var EXTRA = {
+it:{
+  navAudit:"Audit gratuito", navHow:"Come funziona",
+  eyebrow:"Strumento gratuito · Italiano / English · Nessuna registrazione",
+  heroStart:"Inizia l'audit gratuito", heroExample:"Guarda un esempio",
+  previewChip:"Esempio", previewName:"Il tuo nome",
+  previewHead:"La tua professione | Servizi chiari per i tuoi clienti ideali",
+  previewLabel:"Punteggio profilo: Professionale",
+  previewSub:"5 aree valutate con criteri trasparenti",
+  previewBars:[["Chiarezza",92],["Offerta",88],["Credibilità",84],["Completezza",90],["Call to action",80]],
+  feat1T:"Punteggio trasparente 0–100",
+  feat1P:"Cinque aree da 20 punti ciascuna, con criteri dichiarati uno per uno: sai sempre perché hai quel punteggio e cosa migliorare.",
+  feat2T:"Testi pronti da copiare",
+  feat2P:"Tre headline, sezione Informazioni riscritta, frase per la copertina, call to action e un post LinkedIn da condividere.",
+  feat3T:"Onesto e privato",
+  feat3P:"L'audit usa solo i dati che inserisci in questa pagina: nessuna analisi automatica del profilo reale, nessuna promessa di follower o clienti.",
+  bannerTitle:"«5 domande in 5 minuti» — l'intervista ai professionisti",
+  bannerText:"Digital Creator Lab sta raccogliendo interviste brevi a professionisti e creator su clienti, preventivi e lavoro creativo. Il post generato dal tuo audit include l'invito a partecipare: condividilo, raccogli commenti con i punteggi degli altri e fai crescere la conversazione. Per app personalizzate per il tuo lavoro o il tuo brand, contattaci in privato in chat.",
+  faqTitle:"Domande frequenti",
+  faq:[
+    ["L'app analizza davvero il mio profilo LinkedIn?","No, ed è giusto dirlo chiaramente: l'audit si basa esclusivamente sui dati che inserisci in questa pagina. Non accede a LinkedIn, non richiede password e non legge il tuo profilo reale."],
+    ["Il punteggio garantisce clienti o follower?","No. Il punteggio misura chiarezza, completezza e credibilità di come presenti il tuo lavoro. Un profilo chiaro aiuta chi ti visita a capirti e contattarti, ma nessun strumento può promettere clienti o follower."],
+    ["I miei dati dove finiscono?","Restano sul tuo dispositivo. Puoi scaricare l'audit in .txt e salvare i dati in un file .json da ricaricare quando vuoi. Nessun dato viene inviato online."],
+    ["Come uso i testi generati?","Copia headline, Informazioni, frase copertina e call to action e incollali sul tuo profilo, personalizzandoli con la tua voce. Poi condividi il post con il tuo punteggio per avviare la conversazione."]
+  ]
+},
+en:{
+  navAudit:"Free audit", navHow:"How it works",
+  eyebrow:"Free tool · Italiano / English · No sign-up",
+  heroStart:"Start the free audit", heroExample:"See an example",
+  previewChip:"Example", previewName:"Your name",
+  previewHead:"Your profession | Clear services for your ideal clients",
+  previewLabel:"Profile score: Professional",
+  previewSub:"5 areas scored with transparent criteria",
+  previewBars:[["Clarity",92],["Offer",88],["Credibility",84],["Completeness",90],["Call to action",80]],
+  feat1T:"Transparent 0–100 score",
+  feat1P:"Five areas worth 20 points each, with every criterion declared: you always know why you got that score and what to improve.",
+  feat2T:"Copy-ready texts",
+  feat2P:"Three headlines, a rewritten About section, a banner phrase, calls to action and a LinkedIn post to share.",
+  feat3T:"Honest and private",
+  feat3P:"The audit uses only the data you enter on this page: no automatic analysis of your real profile, no promises of followers or clients.",
+  bannerTitle:"“5 questions in 5 minutes” — interviews with professionals",
+  bannerText:"Digital Creator Lab is collecting short interviews with professionals and creators about clients, quotes and creative work. The post generated by your audit includes the invitation to take part: share it, collect comments with other people's scores and grow the conversation. For custom apps for your work or brand, message us privately in chat.",
+  faqTitle:"Frequently asked questions",
+  faq:[
+    ["Does the app really analyse my LinkedIn profile?","No, and it's right to say so clearly: the audit is based solely on the data you enter on this page. It does not access LinkedIn, needs no password and does not read your real profile."],
+    ["Does the score guarantee clients or followers?","No. The score measures the clarity, completeness and credibility of how you present your work. A clear profile helps visitors understand and contact you, but no tool can promise clients or followers."],
+    ["Where does my data go?","It stays on your device. You can download the audit as .txt and save your data in a .json file to reload anytime. No data is sent online."],
+    ["How do I use the generated texts?","Copy the headline, About, banner phrase and call to action and paste them into your profile, making them your own. Then share the post with your score to start the conversation."]
+  ]
+}};
+function fillExtra(){
+  var x=EXTRA[lang];
+  $("navAudit").textContent=x.navAudit;
+  $("navHow").textContent=x.navHow;
+  $("eyebrowText").textContent=x.eyebrow;
+  $("heroStart").textContent=x.heroStart;
+  $("heroExample").textContent=x.heroExample;
+  $("previewChip").textContent=x.previewChip;
+  $("previewName").textContent=x.previewName;
+  $("previewHead").textContent=x.previewHead;
+  $("previewLabel").textContent=x.previewLabel;
+  $("previewSub").textContent=x.previewSub;
+  $("previewBars").innerHTML=x.previewBars.map(function(b){
+    return '<div class="pbar"><span>'+esc(b[0])+'</span><span class="track"><i style="width:'+b[1]+'%"></i></span></div>';
+  }).join("");
+  $("feat1T").textContent=x.feat1T; $("feat1P").textContent=x.feat1P;
+  $("feat2T").textContent=x.feat2T; $("feat2P").textContent=x.feat2P;
+  $("feat3T").textContent=x.feat3T; $("feat3P").textContent=x.feat3P;
+  $("bannerTitle").textContent=x.bannerTitle;
+  $("bannerText").textContent=x.bannerText;
+  $("faqTitle").textContent=x.faqTitle;
+  $("faqList").innerHTML=x.faq.map(function(f){
+    return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';
+  }).join("");
+}
+
+/* ================= events ================= */
+["fName","fJob","fServices","fTarget","fProof","fCta","fHeadline","fAbout"].forEach(function(id){
+  $(id).addEventListener("input",render);
+});
+$("fGoal").addEventListener("change",render);
+$("langIt").addEventListener("click",function(){ setLang("it"); });
+$("langEn").addEventListener("click",function(){ setLang("en"); });
+$("btnExample").addEventListener("click",function(){ apply(T[lang].example); render(); });
+$("heroExample").addEventListener("click",function(){
+  apply(T[lang].example); render();
+  document.getElementById("app").scrollIntoView({behavior:"smooth"});
+});
+$("btnClear").addEventListener("click",function(){
+  apply({goal:"clienti",profile:{photo:"no",cover:"no",experience:"no",skills:"no",recommendations:"no",content:"no",contact:"no"}});
+  render();
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest ? e.target.closest("[data-copy]") : null;
+  if(b) copyText(b.getAttribute("data-copy"));
+});
+$("btnCopyAll").addEventListener("click",function(){
+  if(lastAuditText) copyText(lastAuditText); else toast(T[lang].emptyOut);
+});
+$("btnDownload").addEventListener("click",function(){
+  if(lastAuditText) download("audit-profilo-linkedin.txt", lastAuditText);
+  else toast(T[lang].emptyOut);
+});
+$("btnSaveData").addEventListener("click",function(){
+  download("audit-linkedin-dati.json", JSON.stringify(collect(),null,2), "application/json;charset=utf-8");
+});
+$("btnImport").addEventListener("click",function(){ $("fileImport").click(); });
+$("fileImport").addEventListener("change",function(){
+  var f=this.files && this.files[0]; if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var d=JSON.parse(String(reader.result));
+      if(!d || typeof d!=="object" || !("job" in d)) throw new Error("bad");
+      if(d.lang==="en"||d.lang==="it") setLang(d.lang);
+      apply(d); render(); toast(T[lang].imported);
+    }catch(e){ toast(T[lang].importError); }
+  };
+  reader.readAsText(f);
+  this.value="";
+});
+
+setLang("it");
+</script>
+</body>
+</html>
